@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scratch Off Map — Track the countries you've visited</title>
+  <meta name="description" content="Click countries on the world map to mark them as visited, then export your personal travel map as a PDF." />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jsvectormap@1.5.3/dist/css/jsvectormap.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <span class="logo">🗺️</span>
+      <div>
+        <h1>Scratch Off Map</h1>
+        <p class="tagline">Click a country to mark it as visited.</p>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <span class="stat-value" id="visited-count">0</span>
+        <span class="stat-label">visited</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="remaining-count">—</span>
+        <span class="stat-label">remaining</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="percent">0%</span>
+        <span class="stat-label">of the world</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="map-wrapper" id="capture-area">
+      <div class="map-header-print">
+        <h2>My Scratch Off Map</h2>
+        <p id="print-meta"></p>
+      </div>
+      <div id="map"></div>
+      <div class="legend">
+        <span><i class="swatch visited"></i> Visited</span>
+        <span><i class="swatch not-visited"></i> Not yet</span>
+        <span class="hint">Tip: click a country to toggle • click again to unvisit</span>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <div class="panel">
+        <h3>Visited countries</h3>
+        <ul id="visited-list" class="country-list">
+          <li class="empty">No country yet. Start clicking!</li>
+        </ul>
+      </div>
+
+      <div class="actions">
+        <button id="export-btn" class="btn primary">📄 Export as PDF</button>
+        <button id="reset-btn" class="btn ghost">Reset map</button>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <p>Built with ❤️ — data stays in your browser. No tracking, no account.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/jsvectormap@1.5.3/dist/js/jsvectormap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsvectormap@1.5.3/dist/maps/world.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
