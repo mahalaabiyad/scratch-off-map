@@ -8,10 +8,7 @@
   --text-muted: #94a3b8;
   --panel: rgba(255, 255, 255, 0.06);
   --panel-border: rgba(255, 255, 255, 0.12);
-  --visited: #f472b6;
-  --visited-hover: #ec4899;
   --not-visited: #334155;
-  --not-visited-hover: #475569;
 }
 
 * {
@@ -97,7 +94,7 @@ h1 {
 
 main {
   display: grid;
-  grid-template-columns: 1fr 320px;
+  grid-template-columns: 1fr 340px;
   gap: 24px;
   padding: 0 40px 40px;
 }
@@ -105,12 +102,10 @@ main {
 @media (max-width: 900px) {
   main {
     grid-template-columns: 1fr;
+    padding: 0 20px 24px;
   }
   .site-header {
     padding: 20px;
-  }
-  main {
-    padding: 0 20px 24px;
   }
 }
 
@@ -137,27 +132,19 @@ main {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 18px;
-  margin-top: 12px;
-  font-size: 13px;
+  gap: 14px;
+  margin-top: 14px;
+  font-size: 12px;
   color: var(--text-muted);
 }
 
 .legend .swatch {
   display: inline-block;
-  width: 14px;
-  height: 14px;
-  border-radius: 4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
   margin-right: 6px;
   vertical-align: middle;
-}
-
-.swatch.visited { background: var(--visited); }
-.swatch.not-visited { background: var(--not-visited); }
-.legend .hint {
-  margin-left: auto;
-  font-size: 12px;
-  opacity: 0.7;
 }
 
 .sidebar {
@@ -176,12 +163,99 @@ main {
 
 .panel h3 {
   margin: 0 0 14px;
-  font-size: 14px;
+  font-size: 13px;
   text-transform: uppercase;
   letter-spacing: 1.2px;
   color: var(--text-muted);
 }
 
+/* Search */
+.search {
+  position: relative;
+}
+
+#search-input {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--panel-border);
+  background: rgba(15, 23, 42, 0.6);
+  color: var(--text);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+#search-input::placeholder {
+  color: var(--text-muted);
+}
+
+#search-input:focus {
+  border-color: var(--accent-2);
+  background: rgba(15, 23, 42, 0.85);
+}
+
+.search-results {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 4px;
+  background: rgba(15, 23, 42, 0.97);
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  max-height: 260px;
+  overflow-y: auto;
+  display: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.5);
+}
+
+.search-results.open {
+  display: block;
+}
+
+.search-results li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.search-results li:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.search-results .name {
+  flex: 1;
+}
+
+.search-results .status {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.05);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.search-results .no-result {
+  color: var(--text-muted);
+  font-style: italic;
+  cursor: default;
+}
+
+.search-results .no-result:hover {
+  background: transparent;
+}
+
+/* Visited list */
 .country-list {
   list-style: none;
   margin: 0;
@@ -190,18 +264,32 @@ main {
   overflow-y: auto;
 }
 
+.country-list .group-header {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--text-muted);
+  padding: 12px 4px 4px;
+  border-bottom: 1px solid var(--panel-border);
+  margin-bottom: 4px;
+}
+
 .country-list li {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  gap: 10px;
   padding: 8px 10px;
   border-radius: 8px;
   font-size: 14px;
   transition: background 0.15s ease;
 }
 
-.country-list li:hover {
+.country-list li:not(.group-header):hover {
   background: rgba(255, 255, 255, 0.05);
+}
+
+.country-list .name {
+  flex: 1;
 }
 
 .country-list li.empty {
@@ -210,13 +298,23 @@ main {
   justify-content: center;
 }
 
+.dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
 .country-list .remove {
   cursor: pointer;
   color: var(--text-muted);
-  font-size: 16px;
+  font-size: 18px;
   background: none;
   border: none;
   padding: 0 6px;
+  line-height: 1;
 }
 
 .country-list .remove:hover {

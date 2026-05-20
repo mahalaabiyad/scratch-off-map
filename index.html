@@ -43,13 +43,24 @@
       </div>
       <div id="map"></div>
       <div class="legend">
-        <span><i class="swatch visited"></i> Visited</span>
-        <span><i class="swatch not-visited"></i> Not yet</span>
-        <span class="hint">Tip: click a country to toggle • click again to unvisit</span>
+        <span><i class="swatch" style="background:hsl(30,75%,58%)"></i> Africa</span>
+        <span><i class="swatch" style="background:hsl(220,75%,58%)"></i> Europe</span>
+        <span><i class="swatch" style="background:hsl(50,80%,55%)"></i> Asia</span>
+        <span><i class="swatch" style="background:hsl(145,65%,50%)"></i> N. America</span>
+        <span><i class="swatch" style="background:hsl(320,70%,60%)"></i> S. America</span>
+        <span><i class="swatch" style="background:hsl(280,65%,62%)"></i> Oceania</span>
       </div>
     </section>
 
     <aside class="sidebar">
+      <div class="panel">
+        <h3>🔎 Find a country</h3>
+        <div class="search">
+          <input type="text" id="search-input" placeholder="Type a country name…" autocomplete="off" />
+          <ul id="search-results" class="search-results"></ul>
+        </div>
+      </div>
+
       <div class="panel">
         <h3>Visited countries</h3>
         <ul id="visited-list" class="country-list">
